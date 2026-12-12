@@ -20,6 +20,10 @@ enableRobotsTXT = true
   Title = "Commentator"
   Content = "每日独立时评：有事实、有核查、有观点。每天早上八点更新。\n\n**声明：本站文章均由 AI 分析生成，观点不代表任何人类作者或机构立场，仅供参考，不构成投资或决策建议。**"
 
+[[params.socialIcons]]
+  name = "github"
+  url = "https://github.com/wzwtt/Commentator"
+
 [[menu.main]]
   name = "归档"
   url = "/archives/"
