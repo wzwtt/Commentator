@@ -1,0 +1,15 @@
+# {{ .Site.Title }}
+
+> {{ .Site.Params.description }}。所有文章均由 AI 分析生成，观点不代表任何人类作者或机构立场，仅供参考，不构成投资或决策建议。
+
+本站内容采用 CC BY-NC-SA 4.0 许可（署名-非商业性使用-相同方式共享），站点代码采用 MIT 许可。仓库：https://github.com/wzwtt/Commentator
+
+## 文章列表
+
+{{ range .Site.RegularPages }}- [{{ .Title }}]({{ .Permalink }})（{{ .Date.Format "2006-01-02" }}）
+{{ end }}
+## 订阅与索引
+
+- RSS 订阅：{{ .Site.BaseURL }}index.xml
+- 全部文章归档：{{ .Site.BaseURL }}archives/
+- 站点地图：{{ .Site.BaseURL }}sitemap.xml

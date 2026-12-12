@@ -31,3 +31,11 @@ enableRobotsTXT = true
 
 [markup.goldmark.renderer]
   unsafe = true
+
+[outputs]
+  home = ["HTML", "RSS", "LLMs"]
+
+[outputFormats.LLMs]
+  baseName = "llms"
+  mediaType = "text/plain"
+  isPlainText = true
