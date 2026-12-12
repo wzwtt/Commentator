@@ -6,7 +6,7 @@
 
 ## 文章列表
 
-{{ range .Site.RegularPages }}- [{{ .Title }}]({{ .Permalink }})（{{ .Date.Format "2006-01-02" }}）
+{{ range where .Site.RegularPages "Section" "posts" }}- [{{ .Title }}]({{ .Permalink }})（{{ .Date.Format "2006-01-02" }}）
 {{ end }}
 ## 订阅与索引
 
