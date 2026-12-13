@@ -1,0 +1,27 @@
+/* 参考资料区块：与正文视觉区分 */
+.article-refs {
+  margin-top: 3rem;
+  padding: 1.1rem 1.3rem;
+  border-top: 1px solid var(--tertiary);
+  background: var(--code-bg);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--secondary);
+}
+.article-refs h2 {
+  font-size: 0.95rem;
+  margin-top: 0;
+  margin-bottom: 0.8rem;
+  color: var(--secondary);
+}
+.article-refs ul {
+  padding-left: 1.2rem;
+  margin: 0;
+}
+.article-refs li {
+  margin-bottom: 0.55rem;
+}
+.article-refs li strong {
+  color: var(--secondary);
+}
