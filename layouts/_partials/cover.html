@@ -6,8 +6,9 @@
 {{- with .cxt}} {{/* Apply proper context from dict */}}
 {{- if (and .Params.cover.image (not $.isHidden)) }}
 <figure class="entry-cover">
-    {{- /* 列表页仅第一篇文章的封面参与首屏渲染，用 eager 提前加载 */}}
-    {{- $isFirst := and (not $.IsSingle) .First }}
+    {{- /* 列表页仅最新一篇文章的封面参与首屏渲染，用 eager 提前加载 */}}
+    {{- $latest := first 1 (site.RegularPages.ByDate.Reverse) }}
+    {{- $isFirst := and (not $.IsSingle) (eq .RelPermalink (index $latest 0).RelPermalink) }}
     {{- $loading := cond (or $.IsSingle $isFirst) "eager" "lazy" }}
     {{- $addLink := (and site.Params.cover.linkFullImages $.IsSingle) }}
     {{- $prod := (hugo.IsProduction | or (eq site.Params.env "production")) }}
