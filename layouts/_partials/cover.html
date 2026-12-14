@@ -37,7 +37,7 @@
     {{- if $cover -}}
         {{/* i.e it is present in page bundle */}}
         {{- if (and (in $processableFormats $cover.MediaType.SubType) ($responsiveImages) (eq $prod true)) }}
-            <img loading="{{$loading}}"
+            <img loading="{{$loading}}" {{ if eq $loading "eager" }}fetchpriority="high" {{ end }}
                 srcset='{{- range $size := $sizes -}}
                             {{- if (ge $cover.Width $size) }}
                                 {{- printf "%s %s" (($cover.Resize (printf "%sx" $size)).Permalink) (printf "%sw," $size) }}
@@ -49,12 +49,12 @@
                 width="{{ $cover.Width }}" height="{{ $cover.Height }}"
                 alt="{{ $alt }}">
         {{- else }}{{/* Unprocessable image or responsive images disabled */}}
-            <img loading="{{ $loading }}" src="{{ $imgdl }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" alt="{{ $alt }}">
+            <img loading="{{ $loading }}" {{ if eq $loading "eager" }}fetchpriority="high" {{ end }}src="{{ $imgdl }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" alt="{{ $alt }}">
         {{- end }}
     {{- else }}
         {{- /* For absolute urls and external links, no img processing here */}}
         {{- /* 本站题图由生图流程统一输出 1024x576；若未来尺寸变化需同步此处 */}}
-        <img loading="{{ $loading }}" src="{{ $imgdl }}" width="1024" height="576" alt="{{ $alt }}">
+        <img loading="{{ $loading }}" {{ if eq $loading "eager" }}fetchpriority="high" {{ end }}src="{{ $imgdl }}" width="1024" height="576" alt="{{ $alt }}">
     {{- end }}
 
     {{- if $addLink }}
