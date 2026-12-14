@@ -4,6 +4,8 @@ defaultContentLanguage = "zh-cn"
 title = "Commentator · 每日时评"
 theme = "PaperMod"
 enableRobotsTXT = true
+hasCJKLanguage = true
+summaryLength = 70
 
 [pagination]
   pagerSize = 10
