@@ -121,6 +121,14 @@ def check_remote(files):
             ok("remote", f"首页含文章链接 {date}")
         else:
             fail("remote", f"首页含文章链接 {date}", "未在首页找到")
+    # 首页卡片摘要不得嵌入全文（读屏器会整篇读出；摘要超过 600 字视为回归）
+    card_bodies = re.findall(r'<div class="?entry-content"?>(.*?)</footer>', html, re.S)
+    for i, c in enumerate(card_bodies):
+        text_len = len(re.sub(r'<[^>]+>', '', c).strip())
+        if text_len > 600:
+            fail("remote", f"首页卡片摘要 {i}", f"摘要含全文（{text_len} 字），读屏器会整篇读出")
+        else:
+            ok("remote", f"首页卡片摘要 {i}", f"{text_len} 字")
     # 逐篇文章页
     for f, url in zip(files, post_urls):
         label = f.name[:10]
