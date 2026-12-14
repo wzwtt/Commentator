@@ -40,11 +40,13 @@ jobs:
         env:
           HUGO_ENVIRONMENT: production
           HUGO_ENV: production
+        # 不再用 Pages 注入的 base_url：自定义域名下它返回 http://，
+        # 会让页面内所有绝对链接（含 favicon）变成不安全的 http。
+        # 以 hugo.toml 中 baseURL = "https://commentator.wcy.one/" 为准。
         run: |
           hugo \
             --gc \
-            --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
+            --minify
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
