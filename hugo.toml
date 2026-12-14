@@ -7,6 +7,9 @@ enableRobotsTXT = true
 hasCJKLanguage = true
 summaryLength = 70
 
+[minify]
+  minifyOutput = true
+
 [pagination]
   pagerSize = 10
 
