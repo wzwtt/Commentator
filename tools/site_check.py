@@ -76,14 +76,14 @@ def check_local():
             fail("local", name, f"旧标题残留: {old}")
         else:
             ok("local", name, "无旧标题残留")
-        # 4. 参考资料区块唯一（网站版为 ### 级标题）
-        n_ref = len(re.findall(rf"^###+\s*{REF_TITLE}\s*$", text, re.M))
+        # 4. 参考资料区块唯一（网站版为 ## 级标题，兼容旧 ###）
+        n_ref = len(re.findall(rf"^#{{2,}}\s*{REF_TITLE}\s*$", text, re.M))
         if n_ref == 1:
             ok("local", name, "参考资料区块唯一")
         else:
             fail("local", name, f"参考资料区块数量 {n_ref}（应为 1）")
         # 5. 参考资料列表层级拉平
-        ref_block = re.search(rf"^###+\s*{REF_TITLE}\s*$\n(.*?)(?=^###+\s|\Z)", text, re.M | re.S)
+        ref_block = re.search(rf"^#{{2,}}\s*{REF_TITLE}\s*$\n(.*?)(?=^#{{2,}}\s|\Z)", text, re.M | re.S)
         if ref_block:
             nested = [i + 1 for i, ln in enumerate(ref_block.group(1).split("\n")) if re.match(r"^\s+[-*]\s", ln)]
             if nested:
@@ -170,7 +170,11 @@ def check_remote(files):
         else:
             fail("remote", f"题图 {label}", "未找到题图")
     # 归档页
-    status, body = fetch(f"{BASE}/archives/")
+    try:
+        status, body = fetch(f"{BASE}/archives/")
+    except Exception as e:
+        fail("remote", "归档页", f"请求失败 {e}")
+        return
     arch = body.decode("utf-8", "ignore")
     if status == 200 and all(f.name[:10] in arch for f in files):
         ok("remote", "归档页", f"200，{len(files)} 篇齐全")
