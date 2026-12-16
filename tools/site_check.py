@@ -142,6 +142,11 @@ def check_remote(files):
             fail("remote", f"文章页 {label}", f"状态码 {status}")
             continue
         ok("remote", f"文章页 {label}", "200")
+        # 构建期 URL 注入检查：自域绝对链接必须是 https（favicon 曾因注入 http 失效）
+        if "http://commentator.wcy.one" in page:
+            fail("remote", f"文章页 {label}", "存在 http:// 自域链接（构建期 URL 注入）")
+        else:
+            ok("remote", f"文章页 {label}", "无 http 自域链接")
         old = [t for t in OLD_TITLES if t in page]
         if old:
             fail("remote", f"文章页 {label}", f"旧标题残留: {old}")
@@ -189,6 +194,23 @@ def check_remote(files):
             fail("remote", "llms.txt", f"状态码 {status}")
     except Exception as e:
         fail("remote", "llms.txt", f"请求失败 {e}")
+    # RSS 订阅源：链接全部为 https 自域（命名空间 URI 除外）
+    try:
+        status, body = fetch(f"{BASE}/index.xml")
+        rss = body.decode("utf-8", "ignore")
+        if status != 200:
+            fail("remote", "RSS", f"状态码 {status}")
+        elif "http://commentator.wcy.one" in rss:
+            fail("remote", "RSS", "存在 http:// 自域链接（构建期 URL 注入）")
+        else:
+            links = re.findall(r"<(?:link|guid)>([^<]+)</(?:link|guid)>", rss)
+            bad = [u for u in links if not u.startswith(BASE + "/")]
+            if bad:
+                fail("remote", "RSS", f"非 https 自域链接: {bad[:3]}")
+            else:
+                ok("remote", "RSS", f"200，{len(links)} 个链接均为 https 自域")
+    except Exception as e:
+        fail("remote", "RSS", f"请求失败 {e}")
 
 
 def main():
