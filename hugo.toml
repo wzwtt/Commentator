@@ -20,6 +20,8 @@ summaryLength = 70
   ShowBreadCrumbs = true
   description = "每天一篇有事实、有核查的独立时评"
   DateFormat = "2006-01-02"
+  # RSS 输出全文，方便订阅读者每日追更
+  ShowFullTextinRSS = true
   # 社交分享默认图（og:image），文章自带封面时优先用封面
   images = ["images/og-default.jpg"]
 
@@ -30,6 +32,10 @@ summaryLength = 70
 [[params.socialIcons]]
   name = "github"
   url = "https://github.com/wzwtt/Commentator"
+
+[[params.socialIcons]]
+  name = "rss"
+  url = "/index.xml"
 
 [[menu.main]]
   name = "归档"
