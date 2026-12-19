@@ -11,7 +11,7 @@ summaryLength = 70
   minifyOutput = true
 
 [pagination]
-  pagerSize = 10
+  pagerSize = 15
 
 [params]
   defaultTheme = "auto"
